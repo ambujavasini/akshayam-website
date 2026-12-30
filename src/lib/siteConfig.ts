@@ -6,8 +6,8 @@ export const SITE_CONFIG = {
   ein: "46-4900344",
   contactEmail: "akshayam.c.i@gmail.com",
 
-  // Paste your WhatsApp Community / Group invite link here:
-  whatsappGroupUrl: "https://chat.whatsapp.com/REPLACE_WITH_INVITE_LINK",
+  // WhatsApp Community / Group invite link:
+  whatsappGroupUrl: "https://chat.whatsapp.com/L169jaDzbWKIG7Gyy5doDg?mode=gi_t",
   volunteerSignupUrl:
     "mailto:akshayam.c.i@gmail.com?subject=Volunteer%20Sign-Up%20-%20Akshayam",
 
