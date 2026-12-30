@@ -11,8 +11,8 @@ export const SITE_CONFIG = {
   volunteerSignupUrl:
     "mailto:akshayam.c.i@gmail.com?subject=Volunteer%20Sign-Up%20-%20Akshayam",
 
-  // Paste your PayPal Donate URL or PayPal.Me link here:
-  paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=REPLACE_ME",
+  // PayPal Donate URL:
+  paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=HQLB4WFQRKLV4",
   paypalEmail: "akshayam.c.i@gmail.com",
 
   // Zelle not set up yet (set to a handle later if enabled):
