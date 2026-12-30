@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   shortName: "Akshayam",
   tagline: "Neighbors Helping Neighbors in the Bay Area",
   location: "Cupertino & South Bay, California",
-  ein: "XX-XXXXXXX", // Update with your 501(c)(3) EIN
+  ein: "46-4900344",
   contactEmail: "info@akshayam.org", // Update with your active contact email
 
   // Paste your WhatsApp Community / Group invite link here:
