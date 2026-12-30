@@ -20,27 +20,27 @@ export const SITE_CONFIG = {
   impactTiers: [
     {
       amount: 25,
-      title: "15 Sandwich Lunches",
+      title: "~30 Sandwiches",
       description:
-        "Provides bread, peanut butter, jam, and Ziploc/brown bags for 15 meals.",
+        "Provides bread, peanut butter, jam, and Ziploc/brown bags for ~30 sandwiches.",
     },
     {
       amount: 50,
-      title: "Family Virtual Pack",
+      title: "~60 Sandwiches",
       description:
-        "Sponsors a family's full batch of sandwiches for a biweekly drive.",
+        "Supplies a full family kitchen batch of ~60 fresh sandwiches.",
     },
     {
-      amount: 150,
-      title: "Sponsor a Biweekly Drive",
+      amount: 125,
+      title: "~150 Sandwiches (Half Drive)",
       description:
-        "Covers sandwich supplies for an entire biweekly virtual packing round.",
+        "Covers half of a biweekly community sandwich drive.",
     },
     {
-      amount: 500,
-      title: "Monthly Shelter Partner",
+      amount: 250,
+      title: "~300 Sandwiches (Full Drive)",
       description:
-        "Sustains recurring sandwich deliveries to local shelters and churches all month.",
+        "Sponsors an entire biweekly drive delivering ~300 sandwiches to local shelters.",
     },
   ],
 
