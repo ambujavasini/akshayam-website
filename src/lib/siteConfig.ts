@@ -4,17 +4,19 @@ export const SITE_CONFIG = {
   tagline: "Neighbors Helping Neighbors in the Bay Area",
   location: "Cupertino & South Bay, California",
   ein: "46-4900344",
-  contactEmail: "info@akshayam.org", // Update with your active contact email
+  contactEmail: "akshayam.c.i@gmail.com",
 
   // Paste your WhatsApp Community / Group invite link here:
   whatsappGroupUrl: "https://chat.whatsapp.com/REPLACE_WITH_INVITE_LINK",
-  volunteerSignupUrl: "mailto:info@akshayam.org?subject=Volunteer%20Sign-Up%20-%20Akshayam",
+  volunteerSignupUrl:
+    "mailto:akshayam.c.i@gmail.com?subject=Volunteer%20Sign-Up%20-%20Akshayam",
 
   // Paste your PayPal Donate URL or PayPal.Me link here:
   paypalDonateUrl: "https://www.paypal.com/donate/?hosted_button_id=REPLACE_ME",
+  paypalEmail: "akshayam.c.i@gmail.com",
 
-  // Optional fee-free alternatives:
-  zelleHandle: "donations@akshayam.org",
+  // Zelle not set up yet (set to a handle later if enabled):
+  zelleHandle: "",
   mailingAddress: "Akshayam Community Initiatives, Cupertino, CA",
 
   impactTiers: [

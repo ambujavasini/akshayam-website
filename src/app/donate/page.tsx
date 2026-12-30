@@ -86,8 +86,9 @@ export default function DonatePage() {
         </a>
 
         <p className="text-center text-xs text-slate-500">
-          PayPal accepts credit/debit cards and PayPal balances. You will
-          receive an email receipt immediately.
+          PayPal accepts credit/debit cards and PayPal balances (recipient:{" "}
+          <strong>{SITE_CONFIG.paypalEmail}</strong>). You will receive an email
+          receipt immediately.
         </p>
       </div>
 
@@ -95,21 +96,27 @@ export default function DonatePage() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-2">
           <h3 className="font-bold text-slate-900">
-            Give Fee-Free via Zelle or Check
+            Give Fee-Free by Check or Direct Transfer
           </h3>
           <p className="text-xs text-slate-600 leading-relaxed">
             Want 100% of your gift to go toward supplies with zero card
             processing fees?
           </p>
           <div className="pt-2 space-y-1.5 text-xs text-slate-700">
-            <div>
-              <strong>Zelle:</strong> {SITE_CONFIG.zelleHandle}
-            </div>
+            {SITE_CONFIG.zelleHandle && (
+              <div>
+                <strong>Zelle:</strong> {SITE_CONFIG.zelleHandle}
+              </div>
+            )}
             <div>
               <strong>Check payable to:</strong> {SITE_CONFIG.orgName}
             </div>
             <div>
               <strong>Mail / Drop-off:</strong> {SITE_CONFIG.mailingAddress}
+            </div>
+            <div>
+              <strong>Questions / Drop-off coordination:</strong>{" "}
+              {SITE_CONFIG.contactEmail}
             </div>
           </div>
         </div>
