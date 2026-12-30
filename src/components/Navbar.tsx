@@ -8,9 +8,9 @@ import { SITE_CONFIG } from "@/lib/siteConfig";
 
 const LINKS = [
   { href: "/", label: "Home" },
-  { href: "/#gallery", label: "Gallery" },
   { href: "/volunteer", label: "Volunteer" },
   { href: "/about", label: "About" },
+  { href: "/members", label: "Members" },
   { href: "/donate", label: "Donate" },
 ];
 

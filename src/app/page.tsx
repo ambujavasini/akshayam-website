@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   HeartHandshake,
@@ -7,12 +10,44 @@ import {
   Sparkles,
   ArrowRight,
   CheckCircle2,
-  Camera,
+  Lock,
   Compass,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 
+interface PublicDrive {
+  id: number;
+  drive_date: string;
+  sandwiches_count: number;
+  partner_shelter: string;
+}
+
 export default function HomePage() {
+  const [impact, setImpact] = useState<{
+    totalSandwiches: number;
+    totalDrives: number;
+    recentDrives: PublicDrive[];
+  }>({
+    totalSandwiches: 0,
+    totalDrives: 0,
+    recentDrives: [],
+  });
+
+  useEffect(() => {
+    fetch("/api/impact")
+      .then((r) => r.json())
+      .then((d) => {
+        if (typeof d.totalSandwiches === "number") {
+          setImpact({
+            totalSandwiches: d.totalSandwiches,
+            totalDrives: d.totalDrives || 0,
+            recentDrives: d.recentDrives || [],
+          });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
   return (
     <div>
       {/* Hero */}
@@ -63,8 +98,7 @@ export default function HomePage() {
                       Sign Up in WhatsApp
                     </div>
                     <div className="text-xs text-slate-500">
-                      Claim a sandwich batch (e.g., 20–30 sandwiches) for the
-                      upcoming biweekly weekend.
+                      Claim a sandwich batch for the upcoming biweekly weekend.
                     </div>
                   </div>
                 </div>
@@ -104,19 +138,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Stats Strip */}
+      {/* Live Impact Strip */}
       <section className="bg-amber-50 border-b border-amber-100">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
           <div>
-            <div className="text-xl font-extrabold text-emerald-800">
-              Biweekly
+            <div className="text-2xl font-extrabold text-emerald-800">
+              {impact.totalSandwiches > 0
+                ? impact.totalSandwiches.toLocaleString()
+                : "Biweekly"}
             </div>
             <div className="text-xs text-slate-600">
-              Virtual Sandwich Packing Drives
+              {impact.totalSandwiches > 0
+                ? `Sandwiches Delivered (${impact.totalDrives} Drives)`
+                : "Virtual Sandwich Packing Drives"}
             </div>
           </div>
           <div>
-            <div className="text-xl font-extrabold text-emerald-800">
+            <div className="text-2xl font-extrabold text-emerald-800">
               100% Volunteer
             </div>
             <div className="text-xs text-slate-600">
@@ -124,7 +162,7 @@ export default function HomePage() {
             </div>
           </div>
           <div>
-            <div className="text-xl font-extrabold text-emerald-800">
+            <div className="text-2xl font-extrabold text-emerald-800">
               501(c)(3)
             </div>
             <div className="text-xs text-slate-600">
@@ -133,6 +171,45 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Recent Public Drives (if logged) */}
+      {impact.recentDrives.length > 0 && (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12">
+          <div className="bg-white rounded-2xl border border-slate-200 p-6 space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-bold text-slate-900">
+                Recent Sandwich Deliveries
+              </h2>
+              <span className="text-xs text-slate-500">
+                Verified Community Log
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {impact.recentDrives.map((d) => (
+                <div
+                  key={d.id}
+                  className="p-3.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between"
+                >
+                  <div>
+                    <div className="text-xs font-semibold text-emerald-700">
+                      {d.drive_date}
+                    </div>
+                    <div className="text-sm font-medium text-slate-900">
+                      {d.partner_shelter}
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-base font-extrabold text-slate-900">
+                      {d.sandwiches_count}
+                    </div>
+                    <div className="text-[11px] text-slate-500">sandwiches</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Core Program */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-10">
@@ -188,57 +265,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Past Events Photo Showcase */}
-      <section
-        id="gallery"
-        className="bg-white border-y border-slate-200 py-16"
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 uppercase tracking-wider">
-                <Camera className="w-3.5 h-3.5" />
-                Community in Action
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
-                Highlights From Past Drives
-              </h2>
-              <p className="text-sm text-slate-600">
-                Moments shared by our Cupertino and Bay Area volunteer families.
-              </p>
+      {/* Member Gallery Callout (Privacy-first) */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <div className="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+              <Lock className="w-3.5 h-3.5" />
+              Family Privacy First
             </div>
+            <h3 className="text-lg font-bold text-slate-900">
+              Volunteer Member Gallery &amp; Organizer Portal
+            </h3>
+            <p className="text-xs text-slate-600">
+              Event photos featuring volunteer families are kept private behind
+              Google Sign-In for our community members.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {SITE_CONFIG.galleryPhotos.map((photo, idx) => (
-              <div
-                key={idx}
-                className="group rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col"
-              >
-                <div className="aspect-[4/3] bg-gradient-to-br from-emerald-100 via-amber-50 to-teal-100 relative flex items-center justify-center overflow-hidden">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="p-4 space-y-1.5 flex-1 bg-white">
-                  <span className="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                    {photo.tag}
-                  </span>
-                  <p className="text-xs font-medium text-slate-700 leading-snug">
-                    {photo.caption}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <Link
+            href="/members"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 whitespace-nowrap"
+          >
+            <Lock className="w-4 h-4" />
+            Member / Admin Sign In
+          </Link>
         </div>
       </section>
 
       {/* Donate Tiers */}
-      <section className="bg-slate-50 border-b border-slate-200 py-16">
+      <section className="bg-slate-50 border-y border-slate-200 py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
@@ -285,7 +339,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Looking Ahead (Future Expansion) */}
+      {/* Looking Ahead */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-8">
         <div className="space-y-2 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 uppercase tracking-wider">
