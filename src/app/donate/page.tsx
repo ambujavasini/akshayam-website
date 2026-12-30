@@ -1,11 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SITE_CONFIG } from "@/lib/siteConfig";
 import { HeartHandshake, ExternalLink, Building2, Check } from "lucide-react";
 
 export default function DonatePage() {
   const [selectedAmount, setSelectedAmount] = useState<number>(50);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const amt = Number(params.get("amount"));
+    if (amt > 0) setSelectedAmount(amt);
+  }, []);
+
+  const paypalHref = `${SITE_CONFIG.paypalDonateUrl}&amount=${selectedAmount}&currency_code=USD`;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10">
@@ -76,7 +84,7 @@ export default function DonatePage() {
         </div>
 
         <a
-          href={SITE_CONFIG.paypalDonateUrl}
+          href={paypalHref}
           target="_blank"
           rel="noopener noreferrer"
           className="w-full py-3.5 px-6 rounded-xl bg-[#0070ba] hover:bg-[#005ea6] text-white font-semibold text-base flex items-center justify-center gap-2 transition-colors shadow-sm"
